@@ -10,7 +10,7 @@ never itself a citation target. Every real claim still opens the actual
 `D-<n>-*.md` record and computes its own `core/scripts/decision-hash`.
 
 Regenerated at the same two points a docs/decisions/ record is ever
-written — /design (§4, before its final commit) and /ship (§2, after a
+written — /design (§4, before its final commit) and /finalize (§2, after a
 task implements or distills a decision) — never as a separate manual
 step, matching docs/map.md's own "never hand-maintained" discipline.
 -->

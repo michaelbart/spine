@@ -15,7 +15,7 @@ ${CLAUDE_SKILL_DIR}/../../scripts/next-milestone-task --project <project root> \
 
 This is a single deterministic call instead of hand-scanning every
 `work/M*/milestone.md` and every member task's own `state` file via
-separate reads — same completeness test `/roadmap` and `/ship` §3b use
+separate reads — same completeness test `/roadmap` and `/finalize` §3b use
 (every `## Member tasks` entry a real task-id, every one of those tasks'
 own `state` reading `done`), computed once in the one place, live, so it
 can't drift the way a cached "last completed milestone" pointer could
@@ -82,7 +82,7 @@ entries never get absorbed anywhere. Ask it with `AskUserQuestion`, in this form
 <!-- touchpoint:end -->
 
 This is informational, not a
-hard block — same "never a gate" stance `/ship` takes on the identical
+hard block — same "never a gate" stance `/finalize` takes on the identical
 suggestion — the human may legitimately want an ad hoc milestone id. If the
 human says proceed: **also check every already-shipped milestone**, not
 just the immediately preceding one — read each `work/M*/milestone.md`
@@ -131,6 +131,6 @@ this before writing `work/<task-id>/state` in step 1, not after** —
 `work/<task-id>/` once that task has a `state` file reading `research` or
 `plan`; with no `state` file written yet, this edit is simply outside the
 hook's gating window, not something the hook has to carve out a special
-case for. Record `work/<task-id>/milestone` = `<id>`, one line, so `/ship`
+case for. Record `work/<task-id>/milestone` = `<id>`, one line, so `/finalize`
 (final member task's own done-definition check) and a resumed session both
 know this task belongs to a milestone without re-parsing `$ARGUMENTS`.

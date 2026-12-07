@@ -246,7 +246,7 @@ with:
   target.
 - `## Done-definition`: the one-sentence done-definition from the
   confirmed scope, expanded slightly if needed — concrete enough that a
-  future `/ship` §3b check can evaluate it against real state.
+  future `/finalize` §3b check can evaluate it against real state.
 
 `mkdir -p work/M<n>` before writing.
 

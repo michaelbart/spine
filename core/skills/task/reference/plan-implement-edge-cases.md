@@ -17,7 +17,7 @@ gaps" section.
 items are `work/<id>/milestone.md` for this task's own milestone, and every
 changed line in `git diff <sha> -- work/<id>/milestone.md` is this task's own
 classify-time replacement of the milestone's first `TBD` line with its task
-id (the same clause-(d) reading `core/skills/ship/SKILL.md` §0 applies at ship
+id (the same clause-(d) reading `core/skills/finalize/SKILL.md` §0 applies at ship
 time), it is not drift. Keep the research: delete the `> **STALE**` banner
 `check-stale` wrote into `research.md`, append one line to `notes.md`
 ("check-stale flagged only my own TBD-to-task-id edit in milestone.md;
@@ -42,7 +42,7 @@ splicing it in as member task <k>" — same visibility standard as any other
 milestone-affecting edit this skill makes. This is the fix for the exact
 blind spot a real ad-hoc gap-closing task exposed: without it, a task that
 genuinely closes a milestone's done-definition gap never gets a
-`work/<task-id>/milestone` pointer, so none of `/ship`'s §3a/§3b/§3c
+`work/<task-id>/milestone` pointer, so none of `/finalize`'s §3a/§3b/§3c
 milestone bookkeeping ever engages for it and the milestone's own record
 never shows a 5th task was actually required to reach "done." If the named
 milestone doesn't resolve to a real `milestone.md`, or `work/<task-id>/

@@ -163,7 +163,7 @@ minute)", and log the outcome:
 `${CLAUDE_SKILL_DIR}/../../scripts/spine-event map-refresh result=<ok|failed> was=<stale n|empty|missing>`.
 If the refresh fails or times out, carry on: the researcher reads the code
 directly, exactly as it did before, and nothing is reported to the human.
-`/ship` commits the refreshed map on its own. Only after that: `${CLAUDE_SKILL_DIR}/../../scripts/set-state <task-id> research`.
+`/finalize` commits the refreshed map on its own. Only after that: `${CLAUDE_SKILL_DIR}/../../scripts/set-state <task-id> research`.
 
 ## 2. Research
 
@@ -216,7 +216,7 @@ compressed into unreadability. If
 this task belongs to a milestone (`work/<task-id>/milestone` set), check that milestone's `## Known gaps for
 future member tasks`: if this plan's approach actually closes one of its
 `gap-<n>` entries, add the `## Resolves known gaps` section per
-`core/templates/plan.md` naming it — this is what lets `/ship` §3c remove
+`core/templates/plan.md` naming it — this is what lets `/finalize` §3c remove
 the entry once the task ships; a gap this plan resolves without
 citing it stays listed, which is a missed cleanup, not a wrong one, so
 don't invent a citation just to clear the section. If any decision from
@@ -312,16 +312,16 @@ and security agents being *fresh, isolated subagents* — never from who typed
 the command — so `auto` preserves it while removing the human
 relay the engineer explicitly delegated by choosing that autonomy at `/intake`.
 
-**guided** — `/verify` and `/ship` both carry `disable-model-invocation: true`,
+**guided** — `/verify` and `/finalize` both carry `disable-model-invocation: true`,
 so this skill cannot call either via the Skill tool; only the human literally
-typing `/verify <task-id>` (or `/ship <task-id>`) gets through. Tell the human
+typing `/verify <task-id>` (or `/finalize <task-id>`) gets through. Tell the human
 plainly: implementation is ready, please run `/verify <task-id>` yourself. Then
 stop and wait — this session does not proceed to ship on an unverified diff, the
 same waiting posture step 3 uses at plan approval. When resumed,
 **read `work/<task-id>/verify.md` directly** (its `Result:` line reads `PASS` or
 `FAIL` verbatim). If `FAIL`: fix it (back to implementation, same task) and ask
 the human to re-run `/verify`. If `PASS`: run `${CLAUDE_SKILL_DIR}/../../scripts/set-state <task-id> ship`,
-then ask the human to run `/ship <task-id>` and wait the same way. Say
+then ask the human to run `/finalize <task-id>` and wait the same way. Say
 it in this form (per `core/templates/human-touchpoint.md`):
 
 <!-- touchpoint:start short -->
@@ -330,7 +330,7 @@ it in this form (per `core/templates/human-touchpoint.md`):
 > **To continue:** type `/verify <task-id>`.
 <!-- touchpoint:end -->
 
-When you report that implementation is done (and again after `/ship`
+When you report that implementation is done (and again after `/finalize`
 completes), use this form; it replaces any freeform summary. Show only the
 `>` lines, never the `<!-- touchpoint:... -->` marker lines:
 
@@ -343,15 +343,15 @@ completes), use this form; it replaces any freeform summary. Show only the
 
 **When `work/<task-id>/autonomy` is `auto`:** read `${CLAUDE_SKILL_DIR}/reference/auto-autonomy-steps.md` and follow it exactly before continuing.
 
-For every mode, `/ship` (however it runs) handles the merge gate, the commit
+For every mode, `/finalize` (however it runs) handles the merge gate, the commit
 trailer(s), the briefing, and clearing `.spine/current-task`.
 
-When resumed after `/ship`, confirm it actually completed by checking that
-`.spine/current-task` no longer names this task (`/ship` clears it on
+When resumed after `/finalize`, confirm it actually completed by checking that
+`.spine/current-task` no longer names this task (`/finalize` clears it on
 success) and that `work/<task-id>/briefing.md` exists, rather than taking
 the human's word alone.
 
-**Point the human at the delta briefing path when `/ship` completes** — that
+**Point the human at the delta briefing path when `/finalize` completes** — that
 read is the third recurring touchpoint, and it happens once, at the end,
 not as a gate you enforce mid-flow.
 

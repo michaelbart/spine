@@ -13,8 +13,8 @@ guess which milestone is "the first one."
 planning context (core/skills/task/SKILL.md); member tasks otherwise plan,
 get approved, implement, verify, and ship exactly as any task does — this
 file is not a second approval gate, the human still approves each member
-task's own plan. `/ship` on the *final* member task additionally checks
-this file's `## Done-definition` before completing. `/ship` on *every*
+task's own plan. `/finalize` on the *final* member task additionally checks
+this file's `## Done-definition` before completing. `/finalize` on *every*
 member task additionally runs flagged-finding triage (§3a) against that
 task's own `verify.md`, and known-gap resolution (§3c) against that task's
 own `plan.md` — see `## Known gaps for future member tasks` below for
@@ -41,7 +41,7 @@ both.
 
 <!-- MACHINE: known-gaps
 
-     Populated only by /ship's flagged-finding triage (core/skills/ship/
+     Populated only by /finalize's flagged-finding triage (core/skills/finalize/
      SKILL.md §3a) — never hand-invented speculatively. Each entry traces
      to one real `disposition: "not_fixed"` adversary verdict, kept by
      verdict-filter, from some member task's own verify.md, and the human
@@ -50,7 +50,7 @@ both.
      a real cross-task gap).
 
      One entry per gap, a stable id (`gap-<n>`) so a later member task's
-     own /ship can remove this exact entry by id once that task's plan
+     own /finalize can remove this exact entry by id once that task's plan
      explicitly resolves it (§6 of the proposal) — never remove or reword
      an entry any other way, and never let this section grow silently
      unbounded: a gap nobody's plan ever cites stays listed, which is the
@@ -94,7 +94,7 @@ both.
 
 ## Done-definition
 
-<!-- Mechanical: what must be true for /ship, on the final member task, to
+<!-- Mechanical: what must be true for /finalize, on the final member task, to
      consider this milestone complete. For M0: the four capabilities above
      conformance-passing and flipped to `implemented` in
      `.spine/capabilities.json` — the skeleton is done when the floor

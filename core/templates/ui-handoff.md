@@ -50,7 +50,7 @@ labor:
   is captured and a fresh reviewer compares it to that state's screenshot
   and the spec, reporting concrete layout/variant/content discrepancies. It
   is a reviewed judgment, not a pixel diff and not a floor gate — findings
-  need a human disposition at `/ship`. A state the review can only reach
+  need a human disposition at `/finalize`. A state the review can only reach
   with a step file goes in `docs/ui/states/<id>.json` (state name to
   ordered click/fill/press steps, addressed by role+name or visible text);
   a declared state with no screenshot, or no step entry, is reported as

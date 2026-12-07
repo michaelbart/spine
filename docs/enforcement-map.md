@@ -56,7 +56,7 @@ Strength: `hook` = a tool call is blocked or asked mechanically; `script` = a sc
 | New milestone id: stop and confirm; review open Known gaps of shipped milestones | task header | Instruction text | prose |
 | Bare `/task` proposes the next queued milestone task, never skips ahead | task header | `next-milestone-task` computes the answer; acting on it is instruction | script |
 | Ticket branch name must contain `{ticket}`; create or reuse branch | task §1 | Instruction text | prose |
-| `/verify`, `/ship`, `/task` can only be started by a human typing them | task §5; skill frontmatter | `disable-model-invocation: true` (harness). `auto` mode and `/intake` tell the model to "follow ... inline", which bypasses it | hook |
+| `/verify`, `/finalize`, `/task` can only be started by a human typing them | task §5; skill frontmatter | `disable-model-invocation: true` (harness). `auto` mode and `/intake` tell the model to "follow ... inline", which bypasses it | hook |
 
 ### Research (`task` §2, `researcher`)
 
@@ -136,7 +136,7 @@ Strength: `hook` = a tool call is blocked or asked mechanically; `script` = a sc
 | Rebase, then re-run the floor | ship §0 | `floor` (mechanical); running it is instruction | script |
 | Merge gate: `verify.md` records PASS and zero open deviations, else stop | ship §1 | Instruction text; no script reads `verify.md` or counts `Status: open` | prose |
 | `--bypass` only for emergencies; log it in notes, briefing, event, trailer | ship §1, §5 | Instruction text; `spine-event bypass` only logs | prose |
-| Only the human can start `/ship` | task §5; ship frontmatter | `disable-model-invocation` (harness); `auto` follows it inline | hook |
+| Only the human can start `/finalize` | task §5; ship frontmatter | `disable-model-invocation` (harness); `auto` follows it inline | hook |
 | Cited decisions get implementing paths and `implemented` status; index regenerated | ship §2 | `decision-index` regenerates and `--check` detects staleness; the edits are by hand | script |
 | Unfixed adversary findings are triaged; absent `disposition` counts as not fixed | ship §3a | Instruction text | prose |
 | Unfixed `ui-fidelity` findings always need a human answer, even in `auto` | ship §3a | Instruction text | prose |
@@ -165,7 +165,7 @@ Strength: `hook` = a tool call is blocked or asked mechanically; `script` = a sc
 
 ## 3. Findings
 
-**Counts** (92 rows): `prose` 53 (58%), `script` 26 (28%), `hook` 11 (12%), `lint/test` 2 (2%). Of the 11 `hook` rows, 4 are harness frontmatter (agent tool lists, `disable-model-invocation`), and two of those (human-only `/verify` and `/ship`) are bypassed by `auto` mode; only 7 are spine PreToolUse hooks or the guard. Every `script` row still depends on a model choosing to run the script.
+**Counts** (92 rows): `prose` 53 (58%), `script` 26 (28%), `hook` 11 (12%), `lint/test` 2 (2%). Of the 11 `hook` rows, 4 are harness frontmatter (agent tool lists, `disable-model-invocation`), and two of those (human-only `/verify` and `/finalize`) are bypassed by `auto` mode; only 7 are spine PreToolUse hooks or the guard. Every `script` row still depends on a model choosing to run the script.
 
 **Ten most important prose-only rules**
 

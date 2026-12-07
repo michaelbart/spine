@@ -50,5 +50,5 @@ skipped. `implemented`:
 
 Findings **never change `/verify`'s PASS/FAIL** (a model's judgment is not a
 floor gate); a failed capture does fail this step's line. The teeth are at
-`/ship` §3a, which requires a human disposition for every kept, unfixed
+`/finalize` §3a, which requires a human disposition for every kept, unfixed
 finding.

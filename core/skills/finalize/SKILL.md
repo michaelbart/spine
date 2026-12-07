@@ -1,17 +1,17 @@
 ---
-name: ship
-description: Gate, commit, and brief a task that's passed verification — re-grounds against what changed underfoot since research, runs the merge gate, distills/updates decisions, does milestone bookkeeping (flagged-finding triage, done-definition check, known-gap resolution), writes the delta briefing and PR description, and commits. Invoked by /task at the ship phase, or directly as `/ship --bypass <reason>` for a genuine emergency.
+name: finalize
+description: Gate, commit, and brief a task that's passed verification — re-grounds against what changed underfoot since research, runs the merge gate, distills/updates decisions, does milestone bookkeeping (flagged-finding triage, done-definition check, known-gap resolution), writes the delta briefing and PR description, and commits. Invoked by /task at the ship phase, or directly as `/finalize --bypass <reason>` for a genuine emergency.
 disable-model-invocation: true
 argument-hint: <task-id> [--bypass <reason>]
 ---
 
 **Output rule:** the `<!-- touchpoint:... -->` lines in this skill are lint markers; never print them. Show the human only the `>` lines between them.
 
-You are running `/ship` for task ID and optional `--bypass <reason>` from
+You are running `/finalize` for task ID and optional `--bypass <reason>` from
 `$ARGUMENTS`. Scripts at `${CLAUDE_SKILL_DIR}/../../scripts/<name>`,
 templates at `${CLAUDE_SKILL_DIR}/../../templates/<name>`. Hand
 `${CLAUDE_SKILL_DIR}/../../...` to the shell verbatim, `../../` included —
-do **not** lexically collapse it to `.claude/`; `.claude/skills/ship` is a
+do **not** lexically collapse it to `.claude/`; `.claude/skills/finalize` is a
 symlink into the spine core checkout, and collapsing the text yields a
 nonexistent `.claude/scripts/...` path.
 

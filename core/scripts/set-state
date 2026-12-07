@@ -10,7 +10,7 @@
 #   implement   needs work/<task-id>/approval.json (the plan was approved)
 #   ship, done  need verify.md to record `Result: PASS`
 #   done        also needs zero `- Status: open` lines in deviations.md
-# `--bypass` skips these checks (for `/ship --bypass`, which logs the bypass).
+# `--bypass` skips these checks (for `/finalize --bypass`, which logs the bypass).
 # The model still writes the files these read, so this stops accidents, not a
 # determined bypass; see docs/enforcement-map.md.
 #

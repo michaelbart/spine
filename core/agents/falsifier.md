@@ -27,7 +27,7 @@ after your run. You are still never to touch anything outside it.
 **Step 0 — apply the diff, before anything else.** Your worktree was
 cloned from a git ref (`HEAD` at dispatch time), not the implementer's
 dirty working tree — and implementation work isn't committed until
-`/ship` (`core/skills/verify/SKILL.md` §3), so your worktree's copy of
+`/finalize` (`core/skills/verify/SKILL.md` §3), so your worktree's copy of
 every file this diff touches still reads as pre-diff until you apply it
 yourself. Skipping this step doesn't make mandate (a)/(b)/(c) safer to
 skip too — it makes them silently wrong: you'd be falsifying acceptance

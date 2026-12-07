@@ -164,7 +164,7 @@ below, has something to compare against.
 Each adversary is a fresh subagent (Agent tool) — give it only the plan
 path, the diff (`git diff <base>..HEAD` — default base `HEAD`, i.e.
 whatever's currently uncommitted, since implementation work isn't committed
-until `/ship`; pass a different base if the human made interim commits), and
+until `/finalize`; pass a different base if the human made interim commits), and
 the artifact paths from step 1. Never summarize the implementation session
 into the delegation message — that defeats the independence the fresh-
 context property exists for (Layer 3).
@@ -347,8 +347,8 @@ this document quotes scripts, it doesn't paraphrase them:
   is the same call already being made in the bullet's own prose ("—
   fixed.", "— flagged, not fixed.", etc.) — one more field recording it
   mechanically, not a second judgment. Leaving the field off a verdict is
-  never equivalent to marking it fixed; `/ship`'s flagged-finding triage
-  (`core/skills/ship/SKILL.md` §3a) treats an absent field as `not_fixed`
+  never equivalent to marking it fixed; `/finalize`'s flagged-finding triage
+  (`core/skills/finalize/SKILL.md` §3a) treats an absent field as `not_fixed`
   specifically so a verdict this step forgot to mark never silently reads
   as resolved.
 - **Adversary evidence secret scan** (step 3.5): one line, pass or fail
@@ -393,7 +393,7 @@ Reply to the caller with exactly: `PASS` or `FAIL`, plus the one-line reason
 if FAIL (which capability, step 1c's `ui-render`
 failure, step 1e's `ui-capture` failure, or step 3.5's "secret detected in adversary evidence" — "adversaries
 ran, see verify.md" is not a FAIL by itself — adversary *findings* don't
-fail verify, they inform `/ship` and the briefing; a secret in the
+fail verify, they inform `/finalize` and the briefing; a secret in the
 adversary's own *evidence* is a different thing entirely and does fail
 verify). `/task` decides what happens next; this skill's job ends at
 `verify.md` plus that one-line verdict. When a human ran `/verify` directly,
@@ -403,6 +403,6 @@ show only the `>` lines, never the `<!-- touchpoint:... -->` marker lines):
 <!-- touchpoint:start report -->
 > **Bottom line:** <checks passed | checks failed>, in one plain sentence, and whether anything waits on you.
 > **What I did:** <2-3 short lines: what was checked and by whom, in plain words>
-> **What you need to do:** <`/ship <task-id>` | fix <the one thing> and re-run>
+> **What you need to do:** <`/finalize <task-id>` | fix <the one thing> and re-run>
 > **Worth knowing:** <problems found but not blocking, and when each would matter, one line each; or "nothing">. Details: `work/<task-id>/verify.md`.
 <!-- touchpoint:end -->

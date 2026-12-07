@@ -36,7 +36,7 @@ task folders; turnpilot session transcripts) produced four conclusions:
    in `1524cd8`; `/ticket` is missing from the README; the second-approver rule
    existed for weeks and was self-overridden 78 of 82 times. The part of the
    criticism that does not hold: the daily interface is `/task`, `/verify`,
-   `/ship`, `/spine` and three touchpoints.
+   `/finalize`, `/spine` and three touchpoints.
 3. **There is measurable friction.** turnpilot logged 301 hook interventions
    across 11 shipped tasks (145 `dep-gate` asks paired with 145 `path-escalate`
    blocks, all on Bash; one task had 52). The log does not record why.
@@ -105,7 +105,7 @@ Small, independent, no data needed.
   `core/skills/*/SKILL.md` with `disable-model-invocation: true` appears in the
   README table, and every README command has a skill. `security-checklist` is
   explicitly exempt (agent-preloaded background, not a command).
-- [x] **A3. Reconcile the `work/` sharing story (after G, which decides (Decided: leave each project's `work/` policy alone. Narrative docs stay committed where projects already commit them; with `registry-sync` gone they land in one commit at `/ship` instead of one per phase. README states this.)
+- [x] **A3. Reconcile the `work/` sharing story (after G, which decides (Decided: leave each project's `work/` policy alone. Narrative docs stay committed where projects already commit them; with `registry-sync` gone they land in one commit at `/finalize` instead of one per phase. README states this.)
   whether task state stays committed at all).** Current facts to confirm by
   reading code: `setup` (`core/scripts/setup` ~L360-370) now leaves task state,
   owner and claims committed while ignoring artifacts; `registry-sync`'s header
@@ -200,7 +200,7 @@ of writing the state file by hand, so transitions are mechanical.
   session's window. Where events are missing (history before 2026-10-06), fall
   back to task-folder mtimes and `plan-approved`/state file times, and mark
   the row `inferred`.
-- **Survives transcript pruning:** at `/ship`, compute the task's token rollup
+- **Survives transcript pruning:** at `/finalize`, compute the task's token rollup
   and write it into the `shipped` event (`tokens_fresh_in`, `tokens_cache_read`,
   `tokens_out`, per phase and per agent type). The analyzer prefers the rollup.
 - **Prices:** `core/data/prices.json`, versioned by date, user-overridable at
@@ -248,7 +248,7 @@ show the matching commits so a human can judge each one.
   2026-10-06) and tgml (secondary: ~80 task folders, predates the event log so
   most rows are `inferred`). Commit the
   numbers (not content) as `docs/baseline-2026-10.md`. It must answer: spine
-  token share; why `/ship` consumes more than `/task` (22M vs 12.6M fresh input
+  token share; why `/finalize` consumes more than `/task` (22M vs 12.6M fresh input
   tokens in the turnpilot spot-check, unverified); adversary yield; hook noise
   by rule; class distribution; command census.
 
@@ -361,7 +361,7 @@ measure.
   `/ticket`, `/autopilot`, `/wayfinder`, `/prototype`. (`/workspace` is
   removed by G, not judged here.)
 - [x] README command table regrouped into the same tiers, with a one-page (Done in the final README pass.)
-  "the 80% path" at the top (`/spine`, `/task`, `/verify`, `/ship`).
+  "the 80% path" at the top (`/spine`, `/task`, `/verify`, `/finalize`).
 
 ### D3. Demotion mechanism
 
@@ -421,9 +421,9 @@ measure.
   protected paths and reads become a note; or recalibrate protected-path
   conf at `/adopt`. Decide from data, record in a decision doc.
 
-### D8. `/ship` cost
+### D8. `/finalize` cost
 
-- [x] From the B6 phase breakdown find where `/ship` spends tokens (re-grounding, (Analysis done 2026-10-09 from 49 turnpilot `/ship` sessions: 56 tool calls per ship, 63% Bash (git 324, grep 210, cat 149, wc 112, decision-index 90, registry-sync 61 - now gone, floor 52, check-stale 46), 19% Edit (531, mostly decision records and milestone files), 8% Write, 7% Read. Highest-yield conversion: script the decision-record 'Implementing paths' edits (e.g. a `decision-index` subcommand); deferred as behavior-sensitive and the script count is capped.)
+- [x] From the B6 phase breakdown find where `/finalize` spends tokens (re-grounding, (Analysis done 2026-10-09 from 49 turnpilot `/finalize` sessions: 56 tool calls per ship, 63% Bash (git 324, grep 210, cat 149, wc 112, decision-index 90, registry-sync 61 - now gone, floor 52, check-stale 46), 19% Edit (531, mostly decision records and milestone files), 8% Write, 7% Read. Highest-yield conversion: script the decision-record 'Implementing paths' edits (e.g. a `decision-index` subcommand); deferred as behavior-sensitive and the script count is capped.)
   decision distillation, milestone bookkeeping, briefing, PR description).
   Move deterministic parts to scripts; split the skill's "six jobs" into
   sequential steps that load only what they need.

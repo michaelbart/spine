@@ -1,5 +1,5 @@
 <!--
-Written by /ship. ≤1 page, hard — the human reads this once, at merge.
+Written by /finalize. ≤1 page, hard — the human reads this once, at merge.
 This is the mental-alignment artifact (failure mode 5, named first by
 the engineer): if reading this doesn't leave the engineer
 knowing what their product now does and why, it failed at its one job.
@@ -82,14 +82,14 @@ noting which milestone and that member tasks remain. If it is: which
 milestone, and whether its Done-definition is actually met by real state
 right now — say so plainly if it isn't; a milestone reported done that
 silently isn't is exactly the failure mode this line exists to make loud.
-Either way, also this task's own flagged-finding triage result (/ship
+Either way, also this task's own flagged-finding triage result (/finalize
 §3a): which findings (if any) were carried into `milestone.md`'s Known
 gaps, with their new `gap-<n>` ids (`guided`), or the drafted "Proposed
 milestone gap entries — undecided" list awaiting the human's PR-time
 triage (`auto`) — never omitted just because §3a found
 nothing to carry; "zero flagged findings" and "N findings, none carried"
 are different facts. And this task's own known-gap resolution result
-(/ship §3c): which `gap-<n>` entries (if any) this task's own plan cited
+(/finalize §3c): which `gap-<n>` entries (if any) this task's own plan cited
 and closed out of `milestone.md`, "none cited" otherwise.>
 
 **In six months you'll want to know:** <One sentence. The non-obvious

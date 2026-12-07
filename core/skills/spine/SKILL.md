@@ -253,9 +253,9 @@ and the blockers, mirroring `core/skills/task/SKILL.md`'s own transitions:
   review and approve it. `implement` — work is underway; nothing for them unless
   a deviation opens. `verify` — if `work/<task-id>/verify.md` does not exist yet,
   the next action is to run `/verify <task-id>` (it can't be auto-invoked); if it
-  exists and its `Result:` line reads `PASS`, the next action is to run `/ship
+  exists and its `Result:` line reads `PASS`, the next action is to run `/finalize
   <task-id>`; if `FAIL`, the task needs fixes and a re-run of `/verify`. `ship` —
-  the next action is to run `/ship <task-id>`.
+  the next action is to run `/finalize <task-id>`.
 
 Resuming is `/task`'s job, not yours — if they want to continue the work, the
 next action you name (or `/task` with no argument, which offers to resume) is
@@ -265,7 +265,7 @@ how, but `/spine` itself never advances anything.
 
 This skill reports and stops. It never blocks, never fixes,
 never decides. "No active task — here's how to start," "you're mid-M1, next
-member task is X," and "you're mid-verify and it passed, run `/ship <id>` next"
+member task is X," and "you're mid-verify and it passed, run `/finalize <id>` next"
 are all complete, useful answers. If the install is healthy, idle, and no
 milestone is in flight, the menu *is* the whole output — don't manufacture a
 status for a task or milestone that doesn't exist.

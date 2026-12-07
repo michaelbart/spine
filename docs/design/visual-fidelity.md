@@ -23,7 +23,7 @@ no step could see.
   section is done, and should be treated as unproven until then.
 - **Not a floor gate, but never unanswered.** Findings don't change
   `/verify` PASS/FAIL (a model's judgment shouldn't fail the floor); a
-  failed capture does. `/ship` §3a requires a human disposition (fix now,
+  failed capture does. `/finalize` §3a requires a human disposition (fix now,
   carry, decline-with-reason) for every kept unfixed finding at every
   autonomy level — a deliberate exception to `checkpointed`/`auto`'s
   no-scheduled-stop rule, since this is the only check that notices a

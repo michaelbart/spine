@@ -24,7 +24,7 @@ first tasks are Class 2 by necessity — dependency manifests, `db/`, `auth/`
 are protected paths — so none of them could pass a floor whose smoke layer
 didn't exist yet. Found for real on the first M0 task of a greenfield
 project (the workspace scaffold), which could only have shipped via
-`/ship --bypass`, a rule meant for emergencies.
+`/finalize --bypass`, a rule meant for emergencies.
 
 The fix is a narrow waiver, not a softer gate. `floor` now records
 `degraded:waived-bootstrap` (a DEGRADED line, never a pass — smoke did not
@@ -43,7 +43,7 @@ What this costs, disclosed rather than discovered later:
 - **M0 tasks before smoke lands ship without it** — that is the point, and
   every one carries the DEGRADED line into its briefing's Floor bullet.
 - **The waiver does not know which M0 task is last.** A final member task
-  that still hasn't built smoke passes the floor; the backstop is `/ship`
+  that still hasn't built smoke passes the floor; the backstop is `/finalize`
   §3b's done-definition check, which reports "not met" loudly rather than
   treating milestone completion as automatic. That check reports, it does
   not block.

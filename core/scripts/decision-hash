@@ -3,7 +3,7 @@
 # excluding the `- Status:` line.
 #
 # Why exclude it: a decision's status line changes on its own lifecycle
-# (adopted -> implemented when /ship records implementing paths; the
+# (adopted -> implemented when /finalize records implementing paths; the
 # append-only supersession flip on the superseded record itself) without
 # the decision's actual content changing. research.md cites a decision by
 # id + hash (core/templates/research.md's `grounding-decisions:` header);

@@ -3,7 +3,7 @@
 Loaded from SKILL.md when: `work/<task-id>/autonomy` is `auto`.
 
 **If `work/<task-id>/autonomy` is `auto`, there is no plan-approval stop.**
-Write the plan exactly as above — it is still written, and `/ship` attaches it
+Write the plan exactly as above — it is still written, and `/finalize` attaches it
 to the PR for review, trading pre-implementation plan review for PR-time review
 (the disclosed `auto` tradeoff — see `docs/tradeoffs.md`). Record `approval.json` with `"autonomy": "auto"` set,
 and proceed straight to §4. This can only happen at Class 1
@@ -15,8 +15,8 @@ longer applies and you fall through to the stop below. For `guided`:
 (the falsifier's stub-out probe is *mandatory*
 in this mode — it is the partial backstop for the plan review `auto` skipped).
 Read `verify.md`'s
-`Result:`. On `PASS`, **follow `core/skills/ship/SKILL.md` inline**, which for an
-`auto` task opens a **draft PR** (never merges — `core/skills/ship/SKILL.md` §5a)
+`Result:`. On `PASS`, **follow `core/skills/finalize/SKILL.md` inline**, which for an
+`auto` task opens a **draft PR** (never merges — `core/skills/finalize/SKILL.md` §5a)
 and stops at "PR ready for review." On `FAIL`, this is an
 *exception* stop: go back to implementation, fix, re-run verify inline; if the fix
 hits a `halt`-tier decision or trips the circuit breaker (§4), stop and pull the
