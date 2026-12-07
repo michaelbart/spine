@@ -58,10 +58,10 @@ ticket was fetched (JSON on stdout), non-zero means it couldn't be (→ manual
 paste). See §3.4.
 
 `open-pr` only ever exists in a project whose engineers ship through pull
-requests on a host the project's own PR tooling can reach (`core/skills/ship/SKILL.md` §5a) —
+requests on a host the project's own PR tooling can reach (`core/skills/finalize/SKILL.md` §5a) —
 a project with no PR host, or one where PRs are always opened by hand, marks it
-`not-applicable` and `/ship` falls back to committing locally and leaving the PR
-to the human. Like `ticket-fetch`, it is invoked only by a skill (`/ship`), never
+`not-applicable` and `/finalize` falls back to committing locally and leaving the PR
+to the human. Like `ticket-fetch`, it is invoked only by a skill (`/finalize`), never
 by `floor`, and it is an *action* adapter, not a gate: exit 0 means a **draft** PR
 was opened (its URL on stdout), non-zero means it couldn't be. It **never** opens
 a ready-to-merge PR and never merges — the human marks ready and merges. See §3.5.
@@ -362,7 +362,7 @@ tracker.
 
 ### 3.5 `open-pr` (ship) — an action, not a gate
 
-`/ship` calls `open-pr` for a task whose autonomy is `auto`
+`/finalize` calls `open-pr` for a task whose autonomy is `auto`
 (`core/skills/task/SKILL.md`) to push the current branch and open a **draft** PR,
 so the human's one remaining touchpoint is reviewing/merging it. Inputs by
 environment variable (the `SPINE_BASE_REF` precedent — no positional, since there is no
@@ -371,21 +371,21 @@ output-artifact path and more than one input):
 | Variable | Carries |
 |---|---|
 | `SPINE_PR_TITLE` | The PR title (typically the commit subject). |
-| `SPINE_PR_BODY_FILE` | Path to the PR body — always `work/<task-id>/pr-description.md`, already written by `/ship` §4a. |
+| `SPINE_PR_BODY_FILE` | Path to the PR body — always `work/<task-id>/pr-description.md`, already written by `/finalize` §4a. |
 | `SPINE_PR_BASE` | Optional base branch; if unset the adapter uses the project's own mainline convention (e.g. `develop`). |
 | `SPINE_PR_HEAD` | Optional head branch; if unset the adapter uses the current branch. |
 
-- **Output on success (exit 0)**: the PR URL on stdout (`/ship` records it in the
+- **Output on success (exit 0)**: the PR URL on stdout (`/finalize` records it in the
   briefing). **Always a draft.** The adapter must never open a ready PR and never
   merge — that is the human's decision (proposal §6.2).
-- **Output on failure (non-zero)**: diagnostics on stderr; `/ship` degrades to the
+- **Output on failure (non-zero)**: diagnostics on stderr; `/finalize` degrades to the
   `guided` behavior (commit already made locally — push and open by hand) and
   records the gap. A failed PR-open is never a lost commit.
 - The §2 rules that apply: never prompts, never reads a TTY. Credentials come from
   whatever environment the adapter arranges (it wraps whatever push-and-PR tooling the project already uses).
 
 **Self-test** (§4): `--self-test pass` prints a well-formed fixture PR URL and
-exits 0; `--self-test fail` exits non-zero — proving `/ship` can tell a real open
+exits 0; `--self-test fail` exits non-zero — proving `/finalize` can tell a real open
 from a failure without a live host. (Neither self-test contacts a real host.)
 
 ### 3.6 `worktree-prep` — an action, not a gate
@@ -870,7 +870,7 @@ judgment, one more field recording a decision already made). Absent means
 silently read as resolved. The adversary's own raw output never sets this
 field; `verdict-filter` passes it through unmodified either way, since it
 validates verdict shape at dispatch time, before any fix decision exists.
-This is what lets `/ship` (`core/skills/ship/SKILL.md` §3a — flagged-
+This is what lets `/finalize` (`core/skills/finalize/SKILL.md` §3a — flagged-
 finding triage) identify kept-but-unresolved findings mechanically instead
 of re-parsing
 `verify.md`'s free prose, which uses different wording for the same
@@ -919,7 +919,7 @@ may be empty; `attacked` may never be.
 ## 6. Task-ID and commit trailer convention
 
 Task IDs are `<YYYYMMDD>-<kebab-slug>`, e.g. `20260807-shared-unit-types`.
-The work folder is `work/<task-id>/`. Every commit produced by `/ship` for
+The work folder is `work/<task-id>/`. Every commit produced by `/finalize` for
 that task carries the trailer:
 
 ```
@@ -934,7 +934,7 @@ commit-message grammar and never fights it.
 This makes the untracked-commit ratio mechanical to audit by hand: a
 `git log` trailer grep over a window can report commits carrying none of
 `Spine-Task:`, `Spine-Ticket:`, or `Spine-Bypass:` as off-spine work, by
-definition — no model judgment involved. `/ship --bypass <reason>` writes
+definition — no model judgment involved. `/finalize --bypass <reason>` writes
 `Spine-Bypass: <reason>` instead of (or alongside) the task trailer, so
 bypassed work is still mechanically visible and distinguishable from
 silent drift.
@@ -953,7 +953,7 @@ surrounding org already requires a ticket on every commit, so a second gate
 would be redundant — a spine value `/ratchet` and the stack-independence
 rule both reject. The trailer is spine's own convention so a trailer grep
 can distinguish a traced Class 0 commit from genuinely off-spine work.
-**Every `/ship` commit (Class 1/2) also carries `Spine-Ticket:
+**Every `/finalize` commit (Class 1/2) also carries `Spine-Ticket:
 <key>` alongside its `Spine-Task:` trailer when a ticket is available** — same
 derivation, same composing rule; the spine task id and the ticket key travel
 together. When no ticket is derivable (genuinely off-ticket), the trailer is
@@ -976,7 +976,7 @@ takes its `standard` value):
 | `class0_max_files` | `0`..`10` | The Class 0 (trivial) file-count threshold `/intake` and `/task` classify against. |
 | `class0_max_lines` | `0`..`100` | The Class 0 line-count threshold. |
 | `autonomy_ceiling` | `guided` \| `auto` | The highest autonomy a Class 1 task may run at (`core/skills/task/SKILL.md`). Class 2 is always `guided` regardless. The retired value `checkpointed` is still accepted and means `guided`. |
-| `pr_open` | `never` \| `auto-only` \| `all` | When `/ship` opens a draft PR (`§3.5`, `core/skills/ship/SKILL.md` §5a). `auto-only` (default) opens only for `auto`; `all` also opens for `guided`; `never` leaves every PR to the human. The retired value `auto-checkpointed` is still accepted and means `auto-only`. |
+| `pr_open` | `never` \| `auto-only` \| `all` | When `/finalize` opens a draft PR (`§3.5`, `core/skills/finalize/SKILL.md` §5a). `auto-only` (default) opens only for `auto`; `all` also opens for `guided`; `never` leaves every PR to the human. The retired value `auto-checkpointed` is still accepted and means `auto-only`. |
 
 **Presets** (a starting point `/bootstrap`/`/adopt` write, then the team edits):
 

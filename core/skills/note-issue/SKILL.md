@@ -25,7 +25,7 @@ the shell must resolve `../../` against the symlink's real target
 
 **This never touches `work/<milestone-id>/milestone.md`'s "## Known gaps
 for future member tasks" section.** That section is provenance-locked to
-real adversary verdicts from `/ship`'s flagged-finding triage — an entry
+real adversary verdicts from `/finalize`'s flagged-finding triage — an entry
 there always traces to a `disposition: "not_fixed"` verdict from some
 task's own `verify.md`. What `/note-issue` records has no such
 provenance; it lives in a structurally separate file,

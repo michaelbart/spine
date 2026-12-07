@@ -50,7 +50,7 @@ for judgment.
 
 Three plain kinds of files, wired together by one convention:
 
-1. **Skills** — the slash commands (`/task`, `/verify`, `/ship`, ...). Each
+1. **Skills** — the slash commands (`/task`, `/verify`, `/finalize`, ...). Each
    is a markdown instruction file a model reads and follows step by step.
    The big ones keep the common path in `SKILL.md` and load conditional
    material from a `reference/` folder only when its trigger applies.
@@ -113,7 +113,7 @@ Most days you need four commands and three decisions:
 | `/spine` | You're not sure where you are or what to do next. Also shows a few recent numbers. |
 | `/task <description>` | Start a change. Decisions: confirm the class, approve the plan. |
 | `/verify <task-id>` | `/task` asks you to run it when the code is built. |
-| `/ship <task-id>` | After a passing verify. Decision: read the briefing. |
+| `/finalize <task-id>` | After a passing verify. Decision: read the briefing. |
 
 Everything else below is setup, planning, or occasional.
 
@@ -125,7 +125,7 @@ what changed (it also removes links to skills that spine no longer ships).
 
 Task folders (`work/<task-id>/`): a new install commits everything in a task folder
 except raw tool output in `artifacts/` (older installs may also ignore the state
-files). `/ship` commits them together with the change, so task history lands in one
+files). `/finalize` commits them together with the change, so task history lands in one
 commit at ship time instead of one per phase. Nothing coordinates two engineers on
 one repo — spine is built for one person working one task at a time per checkout.
 
@@ -155,7 +155,7 @@ true` — you type them, the model doesn't reach for one on its own.
 |---|---|---|
 | `/task` | `[description] [--milestone <id>]` | The default way work gets done: classify → research → plan (you approve it) → implement → verify → ship. Run it bare to auto-continue the next queued task in the current milestone. With a task already active it offers to resume it or abandon it (with a reason). |
 | `/verify` | `<task-id>` | Runs the floor and adversary review, writes `verify.md`. You type this yourself when `/task` asks. |
-| `/ship` | `<task-id> [--bypass <reason>]` | Re-grounds against what changed underfoot, gates, distills decisions, does milestone bookkeeping, writes the briefing and PR description, commits. You type this yourself when `/task` asks, or use `--bypass` for a genuine emergency (loud and recorded, never silent). |
+| `/finalize` | `<task-id> [--bypass <reason>]` | Re-grounds against what changed underfoot, gates, distills decisions, does milestone bookkeeping, writes the briefing and PR description, commits. You type this yourself when `/task` asks, or use `--bypass` for a genuine emergency (loud and recorded, never silent). |
 | `/spine` | *(none)* | "Where am I, what do I do next." Read-only. |
 
 `/task` walks through six steps, in plain terms:
@@ -208,7 +208,7 @@ discussion settling a category) genuinely isn't enough.
 | Command | Args | What it does |
 |---|---|---|
 | `/intake` | `<ticket-key-or-url>` | Front door for ticketed work — sizes it, proposes a class, routes into a trace or a `/task`. |
-| `/ticket` | `[<task-id>]` | Generates a copy-paste ticket description (summary, acceptance criteria, QA notes, files changed) from a verified task's own artifacts. Output only; `/ship` doesn't depend on it. |
+| `/ticket` | `[<task-id>]` | Generates a copy-paste ticket description (summary, acceptance criteria, QA notes, files changed) from a verified task's own artifacts. Output only; `/finalize` doesn't depend on it. |
 | `/note-issue` | `<one-line description>` | Log a known issue found outside any active task or ticket — no classification, no ceremony. Written to `docs/known-issues.md`; `/roadmap` absorbs every open entry into a milestone or an explicit decline. |
 | `/ratchet` | `<description>` | Turns a finding that's genuinely recurred twice into a deterministic check. |
 | `/remap` | *(none)* | Regenerates `docs/map.md` from real repo state. |
@@ -237,7 +237,7 @@ why, how many adversary findings got fixed, which floor checks never ran, and wh
 commands were used. It prints numbers only, never code or prompts, and nothing
 consults it to decide anything. `docs/baseline-2026-10.md` records the first run on
 two real projects; `docs/event-schema.md` documents every event. Claude Code prunes
-old transcripts, so `/ship` copies a task's token totals into its `shipped` event.
+old transcripts, so `/finalize` copies a task's token totals into its `shipped` event.
 
 For a whole-tree check (the per-task floor only sees the diff), run
 `core/scripts/floor 1 --full --project <path>` in CI; nothing runs it automatically.
@@ -339,5 +339,5 @@ It might be right to — re-read `core/ADAPTER-CONTRACT.md` and the hook you
 hit before assuming it's a bug. `core/scripts/spine-stats friction` shows which
 rule is stopping work and how often; a recurring stop that is wrong for your
 situation is a candidate for a fix, and `/ratchet` turns a real, recurring friction
-into one instead of a workaround. `/ship --bypass <reason>` exists for the one case
+into one instead of a workaround. `/finalize --bypass <reason>` exists for the one case
 you can't wait even for that.

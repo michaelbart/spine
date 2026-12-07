@@ -1,6 +1,6 @@
 <!--
 One `## Deviation N` record per entry, in the exact field shape below —
-`/ship` greps this file for the literal line `- Status: open` and refuses
+`/finalize` greps this file for the literal line `- Status: open` and refuses
 to ship while any exist — the merge gate: open deviations block. The
 `- Status: <value>` line must contain exactly the
 word `open` or `resolved` after the colon-space — no backticks, no other

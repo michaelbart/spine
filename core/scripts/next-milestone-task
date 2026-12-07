@@ -11,7 +11,7 @@
 # A milestone is complete iff every `## Member tasks` entry is a real
 # task-id (never `TBD`) and every one of those tasks' own
 # `work/<task-id>/state` reads exactly `done` — the same completeness
-# test `/roadmap` and `/ship` §3b already use, restated here as the one
+# test `/roadmap` and `/finalize` §3b already use, restated here as the one
 # place it's computed instead of three places re-deriving it by hand.
 #
 # Milestones are scanned in numeric order (M0, M1, M2, ...). The first

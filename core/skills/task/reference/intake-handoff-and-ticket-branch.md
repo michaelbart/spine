@@ -10,7 +10,7 @@ class as already confirmed: the human confirmed it in `/intake`'s menu, so do
 task description if `$ARGUMENTS` carried none. Proceed straight to task-ID
 generation with that class. Two things ride along in the setup step below:
 write `work/<task-id>/ticket` = the ticket key (one line; omit the file if
-the ticket was null), which `/ship` reads for the `Spine-Ticket:` trailer;
+the ticket was null), which `/finalize` reads for the `Spine-Ticket:` trailer;
 write `work/<task-id>/autonomy` = the handoff's `autonomy` (a Class 2 task is
 forced to `guided` regardless of what the handoff says — the ceiling);
 
@@ -62,7 +62,7 @@ means that validation was skipped or the file was hand-edited since.
   the human already branched by hand. No remote configured on the previous
   branch: skip the push, stay local (a normal solo/single-machine project, not
   a gap). A push failure here (network, permissions) is non-fatal — note it
-  and continue on the local branch; `/ship`'s push retries it naturally once
+  and continue on the local branch; `/finalize`'s push retries it naturally once
   the human resolves it by hand.
 
 One more thing rides along in the setup step below: for a direct

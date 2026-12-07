@@ -10,7 +10,7 @@ ticket, which a local-only project won't have). Populated by
 This is a structurally separate file from any `work/<milestone-id>/
 milestone.md`'s own "## Known gaps for future member tasks" section. That
 section is provenance-locked to adversary-verdict-sourced entries —
-populated only by `/ship`'s flagged-finding triage, "never hand-invented
+populated only by `/finalize`'s flagged-finding triage, "never hand-invented
 speculatively" (core/templates/milestone.md) — and this file must never
 be confused with it, merged into it, or treated as an alternate way to
 populate it. An entry here has no adversary verdict behind it; it's a

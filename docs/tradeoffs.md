@@ -12,7 +12,7 @@ lives in `docs/design/`.
 fresh input tokens and 30% of output; the rest is implementation plus any non-spine
 conversation, and the two cannot be separated. A task takes a median of about 1.0M
 fresh-input-plus-output tokens and 2.0 hours of active time (gaps over 30 minutes
-excluded). The largest single items are `/ship` on the main thread, the falsifier
+excluded). The largest single items are `/finalize` on the main thread, the falsifier
 adversary and `/task`. There is no spine-free comparison, so this says what spine
 costs, not whether it pays for itself.
 
@@ -70,7 +70,7 @@ the ceremony around those artifacts into pure cost.
   the model also writes. The system assumes a cooperative model and catches mistakes;
   it is not a defence against one that is trying to get around it.
 
-- **Adversary findings inform `/ship`; they do not gate it.** A `high` finding does not
+- **Adversary findings inform `/finalize`; they do not gate it.** A `high` finding does not
   fail `/verify`. At ship time it prompts (`guided`) or goes to the milestone's Known
   gaps (`auto`). The hard gates are the deterministic floor, zero open `deviations.md`
   entries, and the render checks. Deliberate: a hard block on adversary opinion recreates

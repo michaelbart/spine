@@ -52,7 +52,7 @@ fell through.
    adapter's copy. This change should promote it into the contract (see below)
    rather than copy it a third time.
 5. **`verdict-filter` is agent-agnostic** (reads `.agent` from the file), but
-   `/ship` §3a gathers only `falsifier` and `security` verdict files, and
+   `/finalize` §3a gathers only `falsifier` and `security` verdict files, and
    `adversary-cache-tier` is keyed on agent name. Both need to know about a
    new agent.
 6. **Evidence kinds are `file_line | command | decision`.** None fits "the
@@ -222,7 +222,7 @@ New step after 1d, same shape, own key, own section:
 **Findings do not change `/verify`'s PASS/FAIL**, same as every other
 adversary finding (§6 of verify) — a model judgment must never be a floor
 gate. A **capture failure** does fail step 1e's line, like a `ui-render`
-failure does. The teeth come from the second half: extend `/ship` §3a
+failure does. The teeth come from the second half: extend `/finalize` §3a
 (flagged-finding triage) to gather `ui-fidelity-verdict.json` alongside
 falsifier/security, so every kept `not_fixed` finding needs an explicit
 human disposition (fix now, or carried into `milestone.md` Known gaps) before
@@ -240,7 +240,7 @@ making a model the gatekeeper. Open question for the user, below.
 | `core/templates/verify.md` | new "UI fidelity" section |
 | `core/scripts/verdict-filter` | `render` kind, pass 1 + pass 2 |
 | `core/scripts/adversary-cache-tier` | accept `ui-fidelity` |
-| `core/skills/ship/SKILL.md` §3a | gather `ui-fidelity-verdict.json` |
+| `core/skills/finalize/SKILL.md` §3a | gather `ui-fidelity-verdict.json` |
 | `core/templates/ui-handoff.md` | document `docs/ui/states/<id>.json` (state drivers) beside screens/screenshots |
 | `core/scripts/core-selftest` | verdict-filter `render` cases: valid, fabricated quote, missing artifact, malformed shape |
 | `core/rules/ui-design-system.md`, `core/templates/ui-handoff.md`, `README.md` | replace "never compares against a screenshot" with the accurate split: conformance = structural, fidelity = reviewed, neither is pixel-diff |
@@ -300,7 +300,7 @@ set `true`; the absent-key default is `false`, so nothing turns on unasked).
 ## Open questions (my recommendation first)
 
 1. ~~Ship gating~~ — decided: non-blocking at `/verify`, mandatory human
-   disposition at `/ship` §3a.
+   disposition at `/finalize` §3a.
 2. ~~State coverage~~ — decided: all states in v1, via `docs/ui/states/<id>.json`
    step files. Remaining question: is role/text-addressed click steps
    acceptable, or would you rather add a `?state=<name>` hook in apps/web?

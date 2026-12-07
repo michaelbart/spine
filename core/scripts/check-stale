@@ -71,7 +71,7 @@
 # script-level path exemption here would hide real neighbor drift the
 # same way the own-task-folder exemption above cannot risk hiding. This
 # script reports milestone.md as STALE like any other grounding file;
-# `core/skills/ship/SKILL.md` §0's own cross-check (source (d)) does the
+# `core/skills/finalize/SKILL.md` §0's own cross-check (source (d)) does the
 # finer, line-level distinction between this task's own mandated edits and
 # a neighbor's.
 #

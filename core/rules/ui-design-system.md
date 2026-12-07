@@ -63,7 +63,7 @@ filled in stops being a map anyone can trust.
 
 **This rule is about grounding, not verification.** It governs what an
 agent reads and cites while writing UI code — it does not, on its own,
-gate `/verify` or `/ship`. The real automated check is a separate,
+gate `/verify` or `/finalize`. The real automated check is a separate,
 dedicated capability, `ui-conformance` (`core/ADAPTER-CONTRACT.md`
 §3.9), which runs at verify time for any task that touches a declared UI
 path (`core/skills/verify/SKILL.md` §1d) whenever a project has
@@ -77,7 +77,7 @@ run. `ui-conformance` never compares against a screenshot (see
 used a second time, after the code exists, by the separate `ui-capture` +
 `ui-fidelity` review (`core/ADAPTER-CONTRACT.md` §3.10, `/verify` step 1e):
 a reviewed comparison of each state's real render against its screenshot,
-with a human disposition required at `/ship` — not a pixel diff, not a
+with a human disposition required at `/finalize` — not a pixel diff, not a
 gate.
 
 **Never invent content.** Every user-visible string, label and number you

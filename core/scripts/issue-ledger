@@ -1,7 +1,7 @@
 #!/bin/bash
 # issue-ledger — low-ceremony known-issue capture, separate from
 # work/<milestone-id>/milestone.md's own provenance-locked "## Known gaps
-# for future member tasks" section (that one is populated only by /ship's
+# for future member tasks" section (that one is populated only by /finalize's
 # flagged-finding triage from a real adversary verdict — never
 # hand-invented). This script manages docs/known-issues.md instead: an
 # observation noted outside any active task or ticket (manual testing, a

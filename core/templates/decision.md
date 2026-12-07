@@ -15,13 +15,13 @@ parallel decision-document format elsewhere:
     can falsify an `adopted` design-time decision yet; there is no code to
     disagree with it. This is the one entry path where "written
     speculatively" is correct, not a violation.
-  - **/ship** (the original path, unchanged in spirit): distilled from a
+  - **/finalize** (the original path, unchanged in spirit): distilled from a
     *resolved* deviation or halt-tier escalation whose resolution
     establishes a rule future tasks should follow — never every trivial
     record-and-proceed note, only ones a researcher on a later task would
     actually want to find. A ship-distilled decision is written directly
     as `adopted`, and since the code that prompted it already exists (this
-    task's own diff), `/ship` flips it straight to `implemented` in the
+    task's own diff), `/finalize` flips it straight to `implemented` in the
     same edit, `## Implementing paths` pre-filled — there is no window
     where a ship-distilled decision sits at `adopted` un-implemented.
   - **Human-directed, disclosed** (any spine session, mid-project): a human
@@ -30,7 +30,7 @@ parallel decision-document format elsewhere:
     design but never distilled from any task's own deviation (e.g. "the
     design system must be built before any screen is assembled"). Written
     directly as `adopted` (no design review to run, no diff to distill
-    from — same reasoning the `/ship`-distilled path above already uses),
+    from — same reasoning the `/finalize`-distilled path above already uses),
     `Category: other` (the only entry path allowed to use it — the
     six-category discipline above still binds `/design` alone, never
     invent a seventh named category there), `Source: human decision
@@ -61,7 +61,7 @@ requires, for the same mechanical-greppability reason):
 
   proposed -> adopted -> implemented -> superseded
 
-`implemented`: once `/ship` has recorded implementing paths onto this
+`implemented`: once `/finalize` has recorded implementing paths onto this
 record from a task whose plan cited it, code is authoritative from that
 commit forward — `check-stale` treats further drift in those implementing
 paths as it already treats any grounding file's drift.
@@ -102,7 +102,7 @@ change must mean the decision changed, never that someone tidied it.
 ## Alternatives rejected
 
 <!-- Real alternatives and why each was rejected. Required, with reasons,
-     for a /design-authored record. For a /ship-distilled record where
+     for a /design-authored record. For a /finalize-distilled record where
      there wasn't a designed set of alternatives to weigh — just a
      deviation that got resolved — write "n/a — distilled from a resolved
      deviation, see work/<task-id>/deviations.md" rather than inventing
@@ -117,7 +117,7 @@ change must mean the decision changed, never that someone tidied it.
 
 ## Implementing paths
 
-<!-- Populated by /ship, append-only, the moment a shipped task's plan
+<!-- Populated by /finalize, append-only, the moment a shipped task's plan
      cites this decision (core/templates/plan.md's `## Grounds on
      decisions`). The real files that made this decision concrete — never
      hand-edited to "correct" a stale entry, only added to as further

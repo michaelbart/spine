@@ -67,7 +67,7 @@ Class: `<1|2>` · Floor run: `<ISO timestamp>` · Result: `<PASS | FAIL>`
      evidence; kept/dropped counts. Or `SKIPPED (Class 1,
      ui_fidelity_class1_optin not set)`, or DEGRADED with capabilities.json's
      recorded reason if ui-capture isn't implemented. Findings never change
-     PASS/FAIL; /ship §3a requires a human disposition for each unfixed
+     PASS/FAIL; /finalize §3a requires a human disposition for each unfixed
      one. -->
 
 ## Conformance

@@ -1,6 +1,6 @@
 ---
 name: ticket
-description: Generate a copy-paste JIRA ticket description from a built-and-verified task's own artifacts — summary, acceptance criteria, QA notes, files changed — reading plan.md/verify.md/deviations.md rather than re-summarizing the diff. Output only; no tracker integration. Optional step for tasks that have no upfront ticket (e.g. /intake was not used); /ship has no dependency on this having run.
+description: Generate a copy-paste JIRA ticket description from a built-and-verified task's own artifacts — summary, acceptance criteria, QA notes, files changed — reading plan.md/verify.md/deviations.md rather than re-summarizing the diff. Output only; no tracker integration. Optional step for tasks that have no upfront ticket (e.g. /intake was not used); /finalize has no dependency on this having run.
 disable-model-invocation: true
 argument-hint: [<task-id>]
 ---
@@ -8,10 +8,10 @@ argument-hint: [<task-id>]
 **Output rule:** the `<!-- touchpoint:... -->` lines in this skill are lint markers; never print them. Show the human only the `>` lines between them.
 
 **This command is optional.** If a ticket already existed before the task
-started (created via `/intake`), run `/ship` directly — the key is already
+started (created via `/intake`), run `/finalize` directly — the key is already
 recorded and this command adds nothing. `/ticket` is for tasks where no
 ticket existed upfront and one is needed for QA or stakeholder visibility.
-`/ship` has no dependency on this having run.
+`/finalize` has no dependency on this having run.
 
 You are running `/ticket`. `$ARGUMENTS` is an optional task ID. If given,
 use it directly. If omitted, read `.spine/current-task` (one line, the
@@ -129,8 +129,8 @@ Then report (show only the `>` lines, never the `<!-- touchpoint:... -->`
 marker lines):
 
 <!-- touchpoint:start report -->
-> **Bottom line:** The ticket description is ready to copy into JIRA — paste it, create the ticket, then run `/ship <task-id>`.
+> **Bottom line:** The ticket description is ready to copy into JIRA — paste it, create the ticket, then run `/finalize <task-id>`.
 > **What I did:** Filled the template from `plan.md` (summary, acceptance steps, files changed), `verify.md` (review findings), and `deviations.md` (plan-versus-reality notes).
-> **What you need to do:** Paste the description into JIRA and create the ticket. Then record the key so `/ship` can use it: either name the branch `<TICKET-KEY>-<slug>` (picked up automatically) or write the key to `work/<task-id>/ticket` (one line). Then run `/ship <task-id>`.
+> **What you need to do:** Paste the description into JIRA and create the ticket. Then record the key so `/finalize` can use it: either name the branch `<TICKET-KEY>-<slug>` (picked up automatically) or write the key to `work/<task-id>/ticket` (one line). Then run `/finalize <task-id>`.
 > **Worth knowing:** `{{epic_link}}` is a placeholder — link the new ticket to the milestone epic in JIRA before it goes to QA. Any unknown tokens (like `{{priority}}`) are still in the output; fill them by hand before pasting.
 <!-- touchpoint:end -->

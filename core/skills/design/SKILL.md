@@ -93,7 +93,7 @@ yet — that only happens after design review, §5), `Category` (exactly one
 of the six), `Source: design session`, `Scope` (real globs — this is what
 class escalation and future rules will consume, don't leave it vague),
 `Alternatives rejected` with real reasons (required here, unlike the
-`/ship`-distilled path — if you can't name a real alternative that was
+`/finalize`-distilled path — if you can't name a real alternative that was
 actually weighed, the category probably wasn't decided yet, just asserted).
 
 ## 2. Capability planning
@@ -226,7 +226,7 @@ Two outcomes, both real, neither silent:
   (or this pass's own suffixed path, in handoff re-entry mode — see
   "Handoff re-entry mode" above) quoting the verdict and the human's
   stated reason — this is the same
-  trust model `/ship --bypass` already uses (loud, recorded, never
+  trust model `/finalize --bypass` already uses (loud, recorded, never
   silent), applied one tier earlier.
 
 Only after every kept verdict has one of these two outcomes: flip every

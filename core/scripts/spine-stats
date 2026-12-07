@@ -15,7 +15,7 @@ Usage:
       five short lines for /spine's idle report; prints nothing if there is nothing to say.
   spine-stats [--project <path>] --rollup <task-id>
       prints key=value pairs for one task (tokens_fresh tokens_cache tokens_out
-      tokens_msgs tokens_spine_fresh active_s) for /ship to put in the `shipped`
+      tokens_msgs tokens_spine_fresh active_s) for /finalize to put in the `shipped`
       event, so the numbers survive transcript pruning. Prints nothing when there
       is nothing to report.
   sections: tokens tasks friction adversaries floor census complexity  (default: all)

@@ -21,7 +21,7 @@ stripped), capture closes at the next `^## ` heading or EOF. That heading
 text and single-dash-space bullet form must appear byte-for-byte inside
 the fence — see the fenced block below.
 
-**`## Grounds on decisions` is read by `/task` and `/ship`'s own instructions**, not a compiled
+**`## Grounds on decisions` is read by `/task` and `/finalize`'s own instructions**, not a compiled
 parser — but the heading text and bullet grammar are just as load-
 bearing, because those skills fail silently and partially on a
 malformed section, never loudly the way a script would. Keep them exact.
@@ -140,7 +140,7 @@ grounding: research `<research sha>` (`work/<task-id>/research.md`)<if this plan
 ## Grounds on decisions
 
 <!-- Optional — omit this whole section if this plan doesn't cite any
-     docs/decisions/ record. /ship reads this to know which decisions to
+     docs/decisions/ record. /finalize reads this to know which decisions to
      append this task's real implementing paths onto and flip
      adopted -> implemented. -->
 
@@ -153,7 +153,7 @@ grounding: research `<research sha>` (`work/<task-id>/research.md`)<if this plan
 <!-- Optional — omit this whole section if this plan doesn't close out any
      entry from work/<milestone-id>/milestone.md's own `## Known gaps for
      future member tasks`. Only for a milestone member task (`--milestone
-     <id>` given). /ship reads this to know which gap-<n> fenced entries to
+     <id>` given). /finalize reads this to know which gap-<n> fenced entries to
      remove from milestone.md once this task's diff has actually shipped —
      never inferred from prose, only from this explicit citation ("no
      implicit resolution"). Citing a gap here that this plan's own `## The
@@ -183,7 +183,7 @@ grounding: research `<research sha>` (`work/<task-id>/research.md`)<if this plan
      (no `TBD` — the task already exists) and a one-line description drawn
      from `## The gist`, and writes `work/<task-id>/milestone` = `<id>` —
      the same splice `--milestone <id>` would have produced at classify
-     time, just arriving after the fact so `/ship`'s §3a/3b/3c milestone
+     time, just arriving after the fact so `/finalize`'s §3a/3b/3c milestone
      bookkeeping engages for this task instead of silently never firing.
      A milestone named here that this section doesn't actually explain
      how the plan closes is a plan-quality problem for human review to

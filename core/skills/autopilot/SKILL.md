@@ -109,7 +109,7 @@ loop:
 
 Follow `core/skills/task/SKILL.md` step by step, in this session, exactly
 the way that skill's own §5 already directs `auto` autonomy
-to follow `/verify`/`/ship` inline rather than through the Skill tool — same
+to follow `/verify`/`/finalize` inline rather than through the Skill tool — same
 technique, applied here to the whole of `/task`'s own procedure, not just
 its tail end. **Nothing this run does leaves the machine.** Every
 commit stays real and local; nothing reaches a remote until a human
@@ -168,7 +168,7 @@ implementation, the floor, the falsifier, the security adversary,
   Log a `new-milestone-confirmed` entry. Expected to be rare — §1.1 already
   requires at least one milestone to exist before autopilot starts at all —
   but a mid-run `TBD` entry can still name a milestone id with no file yet.
-- **`/ship`'s commit and draft-PR steps** (`core/skills/ship/SKILL.md` §5/§5a)
+- **`/finalize`'s commit and draft-PR steps** (`core/skills/finalize/SKILL.md` §5/§5a)
   — commit locally exactly as §5 already writes (`git add -A -- <the task's
   actual changed paths, work/<task-id>/, docs/decisions/>`, then `git
   commit`), but **never `git push`** and never call the `open-pr` adapter,
